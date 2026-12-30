@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\om}{\omega}\newcommand{\vt}{\vartheta}\newcommand{\la}{\lambda}
+\newcommand{\ev}[1]{\langle #1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Fo}{F_{\mathrm{out}}}\newcommand{\Fi}{F_{\mathrm{in}}}\newcommand{\Tem}{T_{\mathrm H}}\newcommand{\OH}{\Omega_{\mathrm H}}
+\newcommand{\Xout}{X_{\mathrm{out}}}\newcommand{\Xin}{X_{\mathrm{in}}}\newcommand{\Rm}{\mathcal R}\newcommand{\M}{\mathcal M}\newcommand{\NN}{\mathcal N}
+\newcommand{\Rup}{R^{\mathrm{up}}}\newcommand{\ps}{\hat\varphi}\newcommand{\BB}{\mathcal B}\newcommand{\Qo}{Q_{\mathrm{out}}}\newcommand{\Qi}{Q_{\mathrm{in}}}
+\newcommand{\Er}{E_{\mathrm{ret}}}\newcommand{\Ea}{E_{\mathrm{adv}}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\numberwithin{equation}{section}
+\emergencystretch=1.8em\providecommand{\texorpdfstring}[2]{#1}
+\title{\vspace{-14mm}Every state that is regular at the horizon of a fixed Kerr black hole\\ radiates at least at Unruh's rate if little falls in}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider a free massless scalar field on the fixed metric of a Kerr black hole with $|a|<M$ and prove a lower bound for the energy that leaves, for every state of Hadamard type, also across the future horizon. Let $L_E$ be the energy per time in Unruh's state. After a delay $CM(1+\ln E)$ the Killing energy that leaves through a large sphere during a time $\tau$ is on average at least $(1-d)L_E\tau$, minus $C'/d$ times the incoming part of the flux at the sphere. Here $0<d<1$, $\tau$ is not shorter than the delay, the sphere and $C$ depend on $a/M$ and $d$, $C'$ depends on $a/M$ only, and $E$ bounds the stress tensor and $\ev{\phi^2}$ near the hole. For a state that does not depend on time the averages drop out: if the incoming part vanishes at large distance, the outflow is at least $L_E$. For finitely many modes we also get an upper bound, and the angular momentum and heat that they carry. The proof uses wave packets that are exact solutions, the short-distance form of the state at the horizon in co-rotating coordinates, positivity and an energy inequality. We quote mode stability on the real axis and the boundedness of the reflection coefficients; for the part of $L_E$ outside the superradiant range neither is needed. The metric is held fixed: nothing is shown about the mass or spin of the hole. Bounds for the angular momentum and heat of all modes together remain open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The statement}
+Hawking \cite{Ha} calculated the radiation of a black hole, Page \cite{Pa} its power for rotating holes, and Unruh \cite{Un} described a state on the exterior of the hole that radiates in this way. We ask what remains true for \emph{every} state. This is the setting:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{The metric is fixed.} It is the Kerr metric of mass $M$ with $|a|<M$. The field does not act back on it.
+\item \textbf{The field} is a free, massless, minimally coupled real scalar field.
+\item \textbf{The state} is any state of Hadamard type on the exterior and across the future horizon. It need not be Gaussian, stationary or symmetric. Unruh's state is an example \cite{HK}; Boulware's state is singular at the horizon and is excluded.
+\item \textbf{The result is about averages} over a time, of the mean value of the energy that leaves through one large sphere.
+\item \textbf{What falls in is subtracted}, with a factor.
+\item \textbf{Quoted} are theorems of other authors on mode stability and on reflection coefficients; the rest is \textbf{proved here}, by hand (see below).
+\item \textbf{Earlier papers.} In \cite{S} (scalar field) and \cite{OwnL} (light) we treated almost static, spherically symmetric holes with back-reaction. Here the hole rotates, but the metric does not react.
+\item \textbf{Open:} the angular momentum and the heat of all modes together.
+\end{itemize}
+
+\noindent\textbf{Theorem \ref{main} in words.} \emph{Let $L_E/M^2$ be the energy per time that Unruh's state sends out. For $0<d<1$ there is a radius $\rho M$, depending on $a/M$ and $d$, such that for every state as above, after a delay $D=C\,M(1+\ln E)$ and until a time $D$ before the end of the period that is considered, the Killing energy that leaves through $r=\rho M$ during a time $\tau\ge D$ is on average at least}
+\begin{equation}\label{words}(1-d)\,\frac{L_E}{M^2}\,\tau\ -\ \frac{C'}d\times\bigl(\text{integral of the incoming part of the flux at }r=\rho M\bigr).\end{equation}
+\emph{The average and the integral are taken with smooth weights between $0$ and $1$ (Section \ref{sec:thm}); the integral extends from the time $D$ before to the time $D$ after the period $\tau$. Here $E$ is the largest size of the mean values of the stress tensor and of $\phi^2$, in units of $M$, between a place a little inside the horizon and $r=2\rho M$. The constant $C$ depends on $a/M$ and $d$, the constant $C'$ on $a/M$ only.}
+
+\medskip\noindent\textbf{What is quoted.} Three theorems of other authors on the Kerr metric. (Q1) Shlapentokh-Rothman \cite[Theorem 1.6]{SR}: there are no mode solutions with real frequency $\om\ne0$ that are regular at the future horizon and outgoing at infinity. (Q2) Dafermos, Rodnianski and Shlapentokh-Rothman \cite[Theorem 11]{DRSR}: the reflection coefficients are bounded, uniformly in all frequency parameters. It is used only for the statement that $C'$ does not depend on $d$. (Q3) H\"afner and Klein \cite{HK}: Unruh's state exists on every Kerr metric with $|a|<M$ and is of Hadamard type on the exterior and in the interior up to the inner horizon, which is the region that we use (for $a=0$ see \cite{DMP}). The proof does not use it; it shows that there are states to which the theorem applies. We also use standard facts on linear wave equations and on Hadamard states.
+
+\medskip\noindent\textbf{What is proved here.} Everything else, by hand. For the part of $L_E$ that belongs to frequencies outside the superradiant range, in particular for all axially symmetric modes, (Q1) and (Q2) are not used either (Theorem \ref{main}(b)).
+
+\subsection{Why it is true}\label{sec:why}
+Let $\OH$ be the angular velocity of the horizon, $\kappa$ the surface gravity and $\Tem=\kappa/2\pi$. In coordinates $U,\ps$ that are regular at the horizon and rotate with it, an outgoing wave $e^{-i\om t+im\varphi}$ leaves the neighbourhood of the horizon as $e^{im\ps}$ times a power of $U$ with the exponent $ik/\kappa$, $k=\om-m\OH$. At late times such a wave comes from a neighbourhood of $U=0$ of exponentially small size. There all Hadamard states look alike: in the variable $U$ they look like the vacuum. The number $E$ enters only through the question how small the neighbourhood must be, and this costs a time of order $\ln E$. A power of $U$ contains both signs of the frequency with respect to $U$, and this gives the thermal weight $k/(e^{k/\Tem}-1)$. \emph{It is positive for both signs of $k$.} If $k<0$, that is $0<\om<m\OH$, the factor $1-|\Rm|^2$, with the reflection coefficient $\Rm$, is negative too; this is superradiance \cite{Ze,St}. So in every mode with $\om>0$ the number of quanta that Unruh's state sends out,
+\begin{equation}\label{N}N_{ml}(\om)=\frac{1-|\Rm_{ml}(\om)|^2}{e^{k/\Tem}-1},\qquad k=\om-m\OH,\end{equation}
+is positive. Incoming quanta can interfere with the outgoing ones, but positivity gives a price: if $n$ is the number of quanta that come out in a mode and $n'$ the number that come in, then $\sqrt n\ge\sqrt{N}-|\Rm|\sqrt{n'}$. Each quantum of frequency $\om>0$ carries positive energy to infinity, for all $m$. So the modes that we do not control can only help, and it is enough to treat finitely many. For the angular momentum and for the heat $\om-m\OH$ this is false, because these weights have both signs.
+
+Two points need care. Reflection by the rotating hole mixes nothing if the packets are superpositions of modes with real frequencies, but the angular functions depend on the frequency. Therefore all angular momenta enter, with weights that decrease faster than every power, and the radial equation must be controlled for all of them (Lemma \ref{radial}). Since only a compact set of frequencies is used, large angular momenta are far below their barrier and trapped light rays play no role. The second point is that nothing is known about the state for long times or about its commutator with an unknown exterior. The packets are exact solutions, so the field is needed at the horizon and at the sphere only.
+
+\subsection{What is not shown}\label{sec:not}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Nothing is shown about the mass or the spin of a hole.} They are constant here. For almost static holes that lose mass by their own radiation see \cite{S,OwnL}, where spherical symmetry is assumed. Rotation together with back-reaction is not treated.
+\item \textbf{Angular momentum and heat.} We bound them for finite sets of modes (Theorem \ref{modes}). Whether similar bounds hold for all modes together is open.
+\item There is no upper bound for the total energy. The constants are not computed, and they are not uniform for $|a|\to M$ and for $\rho\to\infty$. For time dependent states the statement is about a sphere of finite radius. The incoming part of the flux is a renormalised quantity; it is not exactly zero in Unruh's state, and waves that are scattered back from outside count as incoming.
+\item Light, neutrinos and gravitons are not treated, nor is a state after a collapse, except in so far as it is of Hadamard type and the metric in the region is that of Kerr.
+\end{itemize}
+
+\subsection{Relation to the literature}\label{sec:lit}
+\emph{Our earlier papers.} In \cite{S} the analogue of Theorem \ref{main} is proved for metrics close to that of Schwarzschild that may depend on time, and a loss of mass is deduced from it for spherically symmetric solutions of the semiclassical Einstein equation; \cite{OwnL} does this for light. The four ingredients (short distances at the horizon, positivity, an energy inequality with its positive term, a logarithmic delay) are the same here. The proof is different: \cite{S} cuts the time into blocks and uses all real frequencies for finitely many angular momenta; for the Kerr metric this would mix frequencies and angular functions, and we use packets with a compact set of frequencies instead. These papers are not peer reviewed. We repeat the lemmas that we need with their proofs.
+
+\emph{Late radiation from the state at short distances.} Fredenhagen and Haag \cite{FH} derived Hawking's radiation from the short-distance form of the state at the horizon, for spherical collapse. Gralla, Mizuno and Salamat \cite{GMS} derive on the Schwarzschild metric, without a claim to full mathematical rigour, that states which are vacuum-like at infinity approach Unruh's state, and see no obstacle to rotating holes. They conclude that, within their assumptions, Unruh's state is the only stationary state that is regular at the future horizon and has no incoming radiation. For such states on the Schwarzschild metric this says more than Corollary \ref{stat}; the corollary assumes less, namely only that the mean incoming flux vanishes at large distance. Moretti and Pinamonti \cite{MP} show for a large class of states that correlations close to a Killing horizon are thermal, also for rotating holes, and Kurpicz, Pinamonti and Verch \cite{KPV} treat the horizons of spherical metrics that change in time. These are statements at the horizon and not on the flux at large distance. Wilson \cite{Wi} treats the rate of the approach after a collapse, Alves \cite{Al} spherically symmetric metrics that depend on time.
+
+\emph{Hawking's effect as a theorem.} Bachelot \cite{Ba} proved it for spherical collapse, Drouot \cite{Dr} with a rate, and H\"afner \cite{Hae} for fermions and the collapse of a rotating charged star: an observer at rest far away sees a thermal state as his time goes to infinity. There one state is followed through a collapse. Here the metric is that of Kerr for all times and the state is arbitrary.
+
+\emph{States on the Kerr metric.} Unruh's state was constructed, with the Hadamard property, for massless fermions by G\'erard, H\"afner and Wrochna \cite{GHW} and by H\"afner and Klein \cite{HK2}, and for Teukolsky's scalars of spin $0$, $\pm1$, $\pm2$ by H\"afner and Klein \cite{HK}. G\'erard \cite{Ge} treats states of thermal equilibrium on spacetimes with a stationary bifurcate horizon. Kay and Wald \cite{KW} show that no invariant Hadamard state exists on the full extension of the Kerr metric; our theorem needs the state at the future horizon only. Alberti, Zilberman, Casals and Ottewill \cite{AZCO} calculate fluxes in Unruh's state at the inner horizon.
+
+\emph{State-independent statements on superradiance.} Fu, Omiya, Tanaka, Tong, Wang and Zhu \cite{Fu} quantise a \emph{massive} scalar field around a Kerr hole and show, also by positivity, that the number of particles in the unstable bound states grows for every initial state, if the contribution of the continuous modes is neglected. That is a statement about bound states, not about the flux to infinity.
+
+\emph{Numbers.} The power and the torque for a scalar field on the Kerr metric were calculated by Taylor, Chambers and Hiscock \cite{TCH}, who also state that the area of the horizon increases at the beginning of the evaporation of a nearly extreme hole. In our language the heat $L_E-\OH L_J$ is negative there. We calculate the same numbers again (Section \ref{sec:num}).
+
+\emph{Energy inequalities.} The absolute inequality with its short proof is due to Fewster and Smith \cite{FS}. We keep a positive term that is usually dropped.
+
+The search was limited, see Section \ref{sec:end}. We make no statement about priority.
+
+\section{Setting and theorems}\label{sec:thm}
+\subsection{Geometry and modes}
+We use $\hbar=c=G=1$, and lengths and times are in units of $M$, so $M=1$ and $|a|<1$. Energies per time are therefore in units of $M^{-2}$. Let
+\[r_\pm=1\pm\sqrt{1-a^2},\quad\Delta=(r-r_+)(r-r_-),\quad\Sigma=r^2+a^2\cos^2\theta,\quad p(r)=r^2+a^2,\]
+\[\OH=\frac a{p(r_+)},\qquad\kappa=\frac{r_+-r_-}{2p(r_+)},\qquad\Tem=\frac\kappa{2\pi}.\]
+$\M$ is the manifold $\{v\in\R,\ r>r_-\}\times S^2$ with the ingoing form of the Kerr metric, whose inverse is
+\begin{equation}\label{ginv}\Sigma\,g^{-1}=\Delta\partial_r^2+2p\,\partial_v\partial_r+2a\,\partial_r\partial_{\varphi_+}+a^2\sin^2\!\theta\,\partial_v^2+2a\,\partial_v\partial_{\varphi_+}+\partial_\theta^2+\sin^{-2}\!\theta\,\partial_{\varphi_+}^2,\end{equation}
+with $\sqrt{|g|}=\Sigma\sin\theta$. It consists of the exterior, the future horizon $r=r_+$ and the interior up to the inner horizon, and it is globally hyperbolic. We fix a radius $\rho\ge10$. For $r>r_+$ let $x=\int_\rho^r(p/\Delta)\,dr$, $t=v-x$ and $\varphi=\varphi_+-\int_\rho^r(a/\Delta)\,dr$; these are Boyer--Lindquist coordinates, normalised so that $t=v$ and $\varphi=\varphi_+$ on the sphere $r=\rho$. Below $\partial_t$, $\partial_x$ are the derivatives in the coordinates $(t,x,\theta,\varphi)$. In them $g(\partial_t,\partial_x)=0$. We write $dS=\sin\theta\,d\theta\,d\varphi$.
+
+For real $\om$ and integers $l\ge|m|$ let $S_{ml}(\om;\theta)$ be the real eigenfunctions, and $\la=\la_{ml}(\om)\ge0$ the eigenvalues, in increasing order, of
+\begin{equation}\label{ang}A_m(\om)=-\frac1{\sin\theta}\partial_\theta\sin\theta\,\partial_\theta+\Bigl(\frac m{\sin\theta}-a\om\sin\theta\Bigr)^2,\qquad\int|S_{ml}|^2dS=1.\end{equation}
+Then $e^{-i\om t+im\varphi}S_{ml}(\om;\theta)R(r)$ solves the wave equation $\Box_g\phi=0$ if and only if, with $w(r)=a/p(r)$,
+\begin{equation}\label{rad}(pR_x)_x+p\Bigl[(\om-mw)^2-\frac{\la\Delta}{p^2}\Bigr]R=0.\end{equation}
+We always write $k=\om-m\OH$. For $\om>0$, $k\neq0$ let $\Rup_{ml}(\om;r)$ be the solution with $p(r_+)^{1/2}e^{-ikx}\Rup\to1$ at the horizon: the wave that comes out of the hole. At infinity $r\Rup=\alpha e^{i\om x}+\beta e^{-i\om x}+O(1/r)$. For real $\om$ the flux $p\im(\bar R\,R_x)$ does not depend on $r$, hence $\om(|\alpha|^2-|\beta|^2)=k$. We put $|\Rm_{ml}(\om)|=|\beta/\alpha|$; this is the reflection coefficient of \cite{DRSR} for waves that come in from infinity. If $k>0$, then $|\alpha|^2\ge k/\om$. If $k<0$, then $\alpha\ne0$ by (Q1): otherwise $\overline{\Rup}$ would be a mode solution that is regular at the future horizon and outgoing at infinity. By (Q2)
+\begin{equation}\label{Ra}\Rm(a):=\max\bigl(1,\sup_{\om,m,l}|\Rm_{ml}(\om)|\bigr)<\infty.\end{equation}
+With $N_{ml}$ from (\ref{N}) let
+\begin{equation}\label{LE}L_E=\frac1{2\pi}\sum_{l\ge|m|}\int_0^\infty\om\,N_{ml}(\om)\,d\om,\qquad L_E^+=\frac1{2\pi}\sum_{l\ge|m|}\int_{\max(0,m\OH)}^\infty\om\,N_{ml}(\om)\,d\om .\end{equation}
+All terms are positive. By the usual calculation with modes $L_E$ is the energy per time that Unruh's state sends to infinity. Numerically $L_E=7.44\cdot10^{-5}$, $7.00\cdot10^{-5}$, $1.04\cdot10^{-4}$, $2.29\cdot10^{-4}$ for $a=0.01$, $0.5$, $0.9$, $0.99$. We do not need that the sum is finite: if it were infinite, the theorems would hold with every number in the place of $(1-d)L_E$.
+
+\subsection{States and fluxes}
+\textbf{(S)} $W$ is the two-point function of a state of the field $\Box_g\phi=0$ on $\M$: a bidistribution with $W(\bar h,h)\ge0$, a solution in both arguments, with $W(h,h')-W(h',h)=i\mathcal E(h,h')$, where $\mathcal E$ is the commutator function of $\M$, and with the wave front set of a Hadamard state.
+
+We write $\phi(h)\Omega$ for the vector that belongs to the test function $h$ in the Hilbert space defined by $W$, so $\norm{\phi(h)\Omega}^2=W(\bar h,h)$. By the wave front set $\phi$ can also be smeared over timelike curves. For a vector field $X$ let $\ev{(X\phi)^2}$ be the limit of $(X\otimes X)(W-H)$ at coinciding points, where $H$ is the Hadamard parametrix with the length parameter $1$. The stress tensor is $T_{ab}=\partial_a\phi\,\partial_b\phi-\frac12g_{ab}(\partial\phi)^2$ with this subtraction and local terms. The Kerr metric is Ricci flat, so the local terms, also the ambiguous ones, are multiples of $g_{ab}$ \cite{Wa,HW}.
+
+\textbf{(B)} $E\ge1$, and $|\ev{\phi^2}|\le E$, $|\ev{T_{ab}}|\le E$ on $\NN=\{0\le v\le L_0,\ r_+-\delta_0\le r\le2\rho\}\times S^2$, for the components in a fixed smooth frame that is invariant under $\partial_v$. Here $\delta_0=\frac14(r_+-r_-)$, and $L_0$ may be infinite. If $L_0<\infty$ such a number $E$ exists for every state with (S).
+
+The Killing energy that leaves through $r=\rho$ per unit of time is $\Phi=-p(\rho)\int\ev{T(\partial_x,\partial_t)}\,dS$. Put
+\begin{equation}\label{F}\Xout=\tfrac12(\partial_t-\partial_x),\quad\Xin=\tfrac12(\partial_t+\partial_x),\quad F_{\mathrm{out/in}}(v)=p(\rho)\int\ev{(X_{\mathrm{out/in}}\,\phi)^2}\,dS\Big|_{r=\rho}.\end{equation}
+On functions of $t-x$ only $\Xout$ acts, on functions of $t+x$ only $\Xin$. Since $\partial_t=\Xin+\Xout$, $\partial_x=\Xin-\Xout$ and $g(\partial_t,\partial_x)=0$, all multiples of $g_{ab}$ drop out and
+\begin{equation}\label{exact}\Phi=\Fo-\Fi\qquad\text{exactly.}\end{equation}
+Both $\Fo$ and $\Fi$ are renormalised quantities and may be negative at some times. We call $\Fi$ the incoming part of the flux. An outgoing wave contributes to it with the relative size $O(\rho^{-2})$. (The vectors $\Xout$, $\Xin$ are not exactly light-like, $g(\Xout,\Xout)=O(\rho^{-2})$. The light-like vectors are obtained with $\partial_t+w\partial_\varphi$ in place of $\partial_t$. This choice is not needed, and it would lead to the energy in a rotating frame.)
+
+\textbf{Averages.} Let $\chi_0\in C_c^\infty(-2,2)$ be even, $0\le\chi_0\le1$, $\chi_0=1$ on $[-1,1]$. For $T\ge1$ and $D\ge T$ let $g(t)=c\,T^{-1/2}e^{-t^2/2T^2}\chi_0(8t/D)$ with $\int g^2=1$. For an interval $I$ let $I_D$ be the set of points at distance at most $D/2$ from $I$, and
+\begin{equation}\label{G}G(v)=\int_Ig(v-s)^2ds,\qquad G_D(v)=\int_{I_D}g(v-s)^2ds.\end{equation}
+So $0\le G\le G_D\le1$, $\int G\,dv=|I|$, $G$ vanishes at distance $D/4$ from $I$ and is $1$ at the points of $I$ at distance $D/4$ from its ends, $G_D=1$ on the support of $G$, and $G_D$ vanishes at distance $D$ from $I$.
+
+\subsection{Theorems}
+\begin{theorem}[Energy]\label{main} Let $|a|<1$ and $0<d<1$. There is $\rho_0$, depending on $a,d$, and for $\rho\ge\rho_0$ there are $T_0,K,C_1$, depending on $a,d,\rho$, with the following property. Let \textup{(S)} and \textup{(B)} hold, put $D=C_1(1+\ln E)$ and $T=\max(T_0,K\sqrt{1+\ln E})$, and let $I$ be an interval of length $|I|\ge D$ in $[2D,L_0-2D]$. Then
+
+(a) with $\Rm=\Rm(a)$
+\begin{align}\label{thmout}\int G\,\Fo\,dv\ &\ge\ (1-d)\,L_E\,|I|-\frac{4\Rm^2}d\int G_D\,\Fi\,dv,\\
+\label{thmE}\int G\,\Phi\,dv\ &\ge\ (1-d)\,L_E\,|I|-\frac{4\Rm^2+1}d\int G_D\,\Fi\,dv ;\end{align}
+(b) the same with $L_E^+$ in place of $L_E$ and with $\Rm=1$. The proof of \textup{(b)} does not use \textup{(Q1)} and \textup{(Q2)}.
+\end{theorem}
+The state enters only through $\ln E$ and through $\Fi$. In ordinary units the times are $M$ times those of the theorem and the energies per time $M^{-2}$ times.
+
+\begin{corollary}[States that do not depend on time]\label{stat} Let $W$ satisfy \textup{(S)} and be invariant under the flow of $\partial_v$. Then $\Phi$ depends neither on the time nor on $\rho$, and
+\begin{equation}\label{statE}\Phi\ \ge\ (1-d)\,L_E-\frac{4\Rm(a)^2+1}d\,\Fi(\rho)\qquad\text{for }0<d<1,\ \rho\ge\rho_0(a,d).\end{equation}
+If $\Fi(\rho_j)\to0$ for a sequence $\rho_j\to\infty$, then $\Phi\ge L_E$. In particular $L_E$ is then finite.
+\end{corollary}
+\begin{proof} The flux of the conserved current is the same through all spheres, because the energy between two spheres is constant. By invariance the mean values in (B) are bounded for all times. So Theorem \ref{main} holds with $L_0=\infty$ and with one $D$ for intervals of any length. Divide (\ref{thmE}) by $|I|$ and let $|I|\to\infty$; since $\int G_D=|I|+D$, this gives (\ref{statE}). In the second statement let first $\rho=\rho_j\to\infty$ and then $d\to0$.
+\end{proof}
+
+For finite sets of modes there are bounds on both sides. Let $\BB$ consist of finitely many pairs $(m,l)$, $l\ge|m|$, and for each of them of a finite union $B_{ml}$ of compact intervals in $(0,\infty)\setminus\{m\OH\}$. For $s\in I$ and $b\in B_{ml}$ let
+\begin{equation}\label{Q}Q_{\mathrm{out/in}}(s,b,m,l)=p(\rho)^{1/2}\int\!dt\int\!dS\;g(t-s)\,e^{ibt}\,S_{ml}(b;\theta)\,e^{-im\varphi}\,(X_{\mathrm{out/in}}\,\phi)\,\Omega\,\Big|_{r=\rho},\end{equation}
+and for a bounded real function $q$ on $\BB$, that is $q=q_{ml}(b)$,
+\begin{equation}\label{O}\mathcal O_{\mathrm{out/in}}[q]=\frac1\pi\sum_{(m,l)}\int_Ids\int_{B_{ml}}\frac{q_{ml}(b)}b\,\norm{Q_{\mathrm{out/in}}(s,b,m,l)}^2db .\end{equation}
+For $q=b$ this is the energy that the outgoing or incoming modes of $\BB$ carry through the sphere, for $q=m$ the angular momentum, and for $q=b-m\OH$ the heat. Let $\mathcal L[q]=\frac1{2\pi}\sum\int_{B_{ml}}q_{ml}N_{ml}\,db$, the same quantity per unit of time in Unruh's state.
+\begin{theorem}[Finite sets of modes]\label{modes} Let $|a|<1$, let $\BB$ and $q$ be as above, $|q|\le1$, and $0<\delta<1$. There is $\rho_0$, depending on $a,\BB,\delta$, and for $\rho\ge\rho_0$ there are $T_0,K,C_1$, depending on $a,\BB,\delta,\rho$, such that for states and intervals as in Theorem \textup{\ref{main}}
+\begin{equation}\label{thmmodes}\bigl|\mathcal O_{\mathrm{out}}[q]-\mathcal L[q]\,|I|\bigr|\ \le\ \delta\,\bigl(1+\mathcal L[|q|]\bigr)|I|+\frac{8\Rm(a)^2}\delta\,\mathcal O_{\mathrm{in}}[|q|]+\delta\int G_D\,\Fi\,dv .\end{equation}
+\end{theorem}
+So if nothing falls in, each mode carries what it carries in Unruh's state, up to a small error. The constants $\rho_0$, $C_1$ depend on the set $\BB$, and we cannot let it grow to all modes.
+
+\begin{remark}[Energy that falls into the hole] By conservation, and since the energy between the horizon and the sphere is at most $C_\rho E$, the Killing energy that crosses the horizon inwards, averaged with $G$, is at most $-(1-d)L_E|I|+\frac{4\Rm^2+1}d\int G_D\Fi\,dv+C_\rho E$. So it is negative if little comes in \emph{and} if $|I|$ is large compared with $C_\rho E/L_E$, which is much longer than the delay. For the states of the second statement of Corollary \ref{stat} it is at most $-L_E$ per unit of time.
+\end{remark}
+
+\subsection{Conventions for constants}\label{sec:conv}
+From now on $\BB$ is a finite set of modes as above, and $\delta_1>0$ is so small that the points at distance at most $2\delta_1$ from $B_{ml}$ form a compact set $B'_{ml}$ in $(0,\infty)\setminus\{m\OH\}$. $C$ depends on $a$, $\BB$, $\delta_1$; $C_\rho$ also on $\rho$. No constant depends on $T,D,E,L_0,s$ or on the state. $T_0\ge\rho$. A quantity is called \emph{negligible} if for all $n$ and $\delta>0$ it is at most $\delta E^{-n}$, provided that $T_0$ and $K$, and after them $C_1$, are chosen large enough depending on $a,\BB,\delta_1,\rho,n,\delta$. We need this for $n\le4$ only. For example $T^Ce^{-cT^2}$ is negligible because $T^2\ge\frac12T_0^2+\frac12K^2(1+\ln E)$, and $e^{CT^2-cD}$ and $e^{-cD^2/T^2}$ are negligible because $D=C_1(1+\ln E)$ and $T^2\le(T_0^2+K^2)(1+\ln E)$.
+
+\section{Energy inequalities}\label{sec:qei}
+\begin{lemma}\label{qei} Consider metrics $g$ on the ball $|z|<2$ of $\R^4$, curves $\gamma:[-1,1]\to\{|z|<1\}$, and vector fields $X$ or $X=1$, all bounded in $C^{k_0}$, with $|\det g|\ge c$, $g(\dot\gamma,\dot\gamma)\le-c$, such that $\gamma$ has a globally hyperbolic, causally convex neighbourhood of a fixed size in the ball. For all states of Hadamard type and all real $g_1\in C_c^\infty(-1,1)$
+\begin{multline}\label{qeieq}\int g_1^2\,\ev{(X\phi)^2}\!\circ\gamma\,ds=\frac1\pi\int_0^\infty\Bigl\|\int g_1(s)e^{i\beta s}(X\phi)(\gamma(s))\,\Omega\,ds\Bigr\|^2d\beta-\mathfrak r,\\ |\mathfrak r|\le C\sup_{n\le k_0}\norm{g_1^{(n)}}_\infty^2,\end{multline}
+where $C$ depends only on the bounds and not on the state.
+\end{lemma}
+\begin{proof} (After Fewster and Smith \cite{FS}.) The antisymmetric parts of $W$ and $H$ agree, so $F(s,s')=(X\otimes X)(W-H)(\gamma(s),\gamma(s'))$ is symmetric and continuous. For such $F$
+\[\int g_1(s)^2F(s,s)\,ds=\frac1\pi\int_0^\infty d\beta\iint g_1(s)g_1(s')e^{-i\beta(s-s')}F(s,s')\,ds\,ds'.\]
+The part with $W$ is the first term in (\ref{qeieq}). On $\gamma$ the kernel $(X\otimes X)H$ is a sum of terms $A_j(s,s')(s-s'-i0)^{-j}$, $1\le j\le4$, a term $A_0(s,s')\ln(s-s'-i0)$, and a term that is differentiable often enough. The Fourier transforms of $(\sigma-i0)^{-j}$ and of $\frac d{d\sigma}\ln(\sigma-i0)$ are supported on one half line, and the sign is such that for $\beta>0$ the double integral is $O((1+\beta)^{-2})$. So the part with $H$ is bounded.
+\end{proof}
+
+\begin{lemma}[At the sphere]\label{sphere} Let $X\in\{\Xout,\Xin\}$, $F_X=p(\rho)\int\ev{(X\phi)^2}dS$ at $r=\rho$, $T\ge\rho$, and let $g_2$ be a real function with compact support in $(1,L_0-1)$ and $|g_2^{(j)}(t)|\le T^{-1/2-j}(1+|t-s|/T)^{-2}$ for $j\le k_0$ and some $s$. Put $V(\beta;\theta,\varphi)=\int g_2(t)e^{i\beta t}(X\phi)(t,\theta,\varphi)\,\Omega\,dt$.
+
+(a) There is an increasing function $\mu:\R\to[0,1]$ with $\mu(0)=\frac12$ and $\mu(y)\to1$ for $y\to\infty$ such that
+\begin{equation}\label{low}\int g_2^2\,F_X\,dv\ \ge\ \frac1\pi\int_\R\mu(\rho\beta)\;p(\rho)\!\int\norm{V(\beta;\cdot)}^2dS\,d\beta-\frac{C_0}{\rho^2},\end{equation}
+where $C_0$ and $\mu$ depend on $a$ only.
+
+(b) Let $w_1(\beta)=1$ for $\beta\ge0$ and $w_1(\beta)=(1+|\beta|)^{-4}$ for $\beta<0$. Then
+\begin{equation}\label{up}\int_\R w_1(\beta)^2\int\norm{V(\beta;\cdot)}^2dS\,d\beta\ \le\ C_\rho\Bigl(\int g_2^2\,F_X\,dv+1\Bigr).\end{equation}
+
+(c) Let $X\in\{\Xout,\Xin,1\}$, and let $f$ be a function on the part $\{t_0\le t\le t_0+1\}$ of the sphere $r=\rho$, $1\le t_0\le L_0-2$, that vanishes at $t_0$ and $t_0+1$ with four derivatives. Then $\norm{\int f\,(X\phi)\,\Omega\,dt\,dS}\le C_\rho E^{1/2}\norm f_{C^4}$.
+\end{lemma}
+\begin{proof} (a) Divide lengths by $\rho$. The metric near a point of the sphere then belongs to a bounded family, the curves of constant $(r,\theta,\varphi)$ are uniformly time-like, and $\phi$, $X$ are multiplied by powers of $\rho$. Let $h\in C_c^\infty(-1,1)$ be real and even, $\int h^2=1$, and $h_\sigma(t)=(c\rho)^{-1/2}h((t-\sigma)/c\rho)$ with a small $c$. Lemma \ref{qei} for $g_2h_\sigma$ gives the inequality for $\int g_2^2h_\sigma^2\ev{(X\phi)^2}dt$ with an error at most $C\rho^{-4}\sup|g_2|^2$ over $|t-\sigma|\le c\rho$, plus terms with derivatives of $g_2$, which are smaller. The change of the length parameter of $H$ from $1$ to $\rho$ changes $\ev{(X\phi)^2}$ by $g(X,X)$ times a quadratic polynomial in the curvature times $\ln\rho$, which is $O(\rho^{-8}\ln\rho)$. Integrate over $\sigma$. By Plancherel's theorem $\int\norm{V_{g_2h_\sigma}(\beta)}^2d\sigma=\frac{c\rho}{2\pi}\int|\hat h(c\rho(\beta-\beta'))|^2\norm{V(\beta')}^2d\beta'$, and the integral over $\beta>0$ gives (\ref{low}) with $\mu(y)=\frac1{2\pi}\int_{-\infty}^{cy}|\hat h|^2$. Finally integrate over the sphere and multiply by $p(\rho)=O(\rho^2)$.
+
+(b) For $\beta\ge0$ this follows from (a). The kernel in Plancherel's formula is bounded below near $\beta=\beta'$, and $w_1$ varies slowly. So it is enough to estimate, for $\beta>0$, the integral over $\sigma$ of $w_1(-\beta)^2\norm{V_{g_2h_\sigma}(-\beta)}^2$. Now $\norm{V_{g_2h_\sigma}(-\beta)}^2-\norm{V_{g_2h_\sigma}(\beta)}^2$ is an expression in the commutator of $X\phi$ at two points of one time-like curve at a distance less than $2c\rho$. For small $c$ it is a sum of derivatives of $\delta(t-t')$ up to the third order with smooth coefficients and of a bounded function (the part of the commutator inside the light cone, which may jump at $t=t'$). So the difference is at most $C_\rho(1+\beta)^3\norm{g_2h_\sigma}^2_{C^3}$. Since $w_1(-\beta)^2(1+\beta)^3$ is integrable and $\int d\sigma\norm{g_2h_\sigma}^2_{C^3}\le C_\rho$, the claim follows.
+
+(c) This is the same argument with a fixed window that is $1$ on the support of $f$. By (B) $\int g_2^2\ev{(X\phi)^2}dt\le C_\rho E$, since $\ev{(X\phi)^2}=\ev{T(X,X)}+\frac12g(X,X)\ev{(\partial\phi)^2}+\dots$ and $\ev{(\partial\phi)^2}=-\ev{T^a{}_a}+\dots$ up to bounded local terms. Write $f$ as a Fourier integral in $t$ with the coefficients $O((1+|\beta|)^{-4})$. The part $\beta\ge0$ is estimated by (\ref{qeieq}), the part $\beta<0$ is reduced to it with the commutator as in (b).
+\end{proof}
+
+\begin{lemma}[In the bulk]\label{crude} Let $f\in L^2(\NN)$ be supported in $v_0\le v\le v_0+2$, $r_+-\frac12\delta_0\le r\le\rho$, with $\frac12\le v_0\le L_0-3$. Then $\norm{\phi(f)\Omega}\le C_\rho E^{1/2}\norm f_{L^2}$.
+\end{lemma}
+\begin{proof} It is enough to consider smooth $f$ with small support; the general case follows by a partition and by continuity. Fill a neighbourhood of the support with time-like curves $\gamma_y(\sigma)$, $y\in\R^3$, and write $\phi(f)=\int dy\int d\sigma f_y(\sigma)\phi(\gamma_y(\sigma))$, where the density of the volume is included in $f_y$. Let $g_1$ be a real window that is $1$ on the support of $f_y$. By Lemma \ref{qei} with $X=1$ and by (B) the vectors $k_y(\beta)=\int g_1e^{i\beta\sigma}\phi(\gamma_y(\sigma))\Omega\,d\sigma$ satisfy $\int_0^\infty\norm{k_y}^2d\beta\le C_\rho E$. Split $f_y=f_{y,+}+f_{y,-}$ into the parts with frequencies $\beta>0$ and $\beta<0$ in $\sigma$. By the Cauchy--Schwarz inequality the vector that belongs to $g_1f_{y,+}$ has norm at most $C_\rho E^{1/2}\norm f_{L^2}$, and so has the vector of the complex conjugate of $h=g_1f_{y,-}$. Finally $\norm{\phi(h)\Omega}^2=\norm{\phi(\bar h)\Omega}^2+i\mathcal E(\bar h,h)$ and $|\mathcal E(\bar h,h)|\le\norm h\,\norm{(\Er-\Ea)h}_{L^2}\le C_\rho\norm h^2$ by the energy estimate for the wave equation on $\M$, which is uniform in $v_0$ because the metric does not depend on $v$.
+\end{proof}
+Therefore $\phi(f)\Omega$ is defined for $f\in L^2$ with such support.
+
+\section{The angular and the radial equation}\label{sec:radial}
+\begin{lemma}\label{angular} Let $(m,l)\in\BB$, $b\in B_{ml}$ and $|\om-b|\le2\delta_1$. For $l'\ge|m|$ let $c_{l'}(\om)=\int S_{ml'}(\om)S_{ml}(b)\,dS$. If $\delta_1$ is small, then for all $n$
+\[|c_{l'}(\om)|\le C_n(1+\la_{ml'})^{-n},\qquad|c_{l'}(\om)|\le C_n|\om-b|\,(1+\la_{ml'})^{-n}\ (l'\ne l).\]
+The functions $S_{ml'}$, $\la_{ml'}$, $c_{l'}$ are analytic in $\om$ in a strip $|\im\om|\le\eta_0$ around $B'_{ml}$ whose width does not depend on $l'$; there $|\im\la_{ml'}|\le C|\im\om|$, the first estimate holds, and derivatives of $S_{ml'}$ are bounded by powers of $1+|\la_{ml'}|$.
+\end{lemma}
+\begin{proof} $A_m(\om)-A_m(b)$ is multiplication by $-2am(\om-b)+a^2(\om^2-b^2)\sin^2\theta$, a bounded operator of size $C|\om-b|$. The eigenvalues are simple and their distances grow with $l'$, so analytic perturbation theory applies uniformly in $l'$. (The eigenfunctions are normalised by $\int S^2dS=1$, also for complex $\om$.) From $\la_{ml'}(\om)^nc_{l'}(\om)=\int S_{ml'}(\om)A_m(\om)^nS_{ml}(b)\,dS$ and the smoothness of $S_{ml}(b)$ the first estimate follows. For $l'\ne l$ we have $(\la_{ml'}(\om)-\la_{ml}(b))c_{l'}(\om)=\int S_{ml'}(\om)\,(A_m(\om)-A_m(b))S_{ml}(b)\,dS$, where the factor on the left is bounded below, and the same argument gives the second one.
+\end{proof}
+
+We normalise the outgoing wave from the hole by its outgoing part at $r=\rho$. For $R=\Rup_{ml}(\om;\cdot)$ let
+\begin{equation}\label{oi}o=\tfrac12(-i\om R-R_x),\quad\iota=\tfrac12(-i\om R+R_x)\ \text{ at }r=\rho,\qquad M_l=\frac{R}{p(\rho)^{1/2}o},\quad\Rm^\rho_l=\frac\iota o .\end{equation}
+These are the values of $\Xout$ and $\Xin$ on the wave. For real $\om$ the conserved flux is $k$ at the horizon and $\om p\im(\bar RR_x)=p(|o|^2-|\iota|^2)$ at $\rho$, so
+\begin{equation}\label{flux}\om k=p(\rho)\bigl(|o|^2-|\iota|^2\bigr).\end{equation}
+\begin{lemma}\label{radial} Let $B'$ be a compact union of intervals in $(0,\infty)\setminus\{m\OH\}$. There is $\rho_1$, depending on $a,m,B'$, such that for $\rho\ge\rho_1$:
+
+(i) $o\ne0$ for all $\om\in B'$ and all $l\ge|m|$, and for real $\om$
+\begin{equation}\label{tau}M_l=\frac{\tau_l(\om)}{p(r_+)^{1/2}}\,e^{ikx}h_l(\om,r),\quad h_l(\om,r_+)=1,\qquad\om k|\tau_l|^2=1-|\Rm^\rho_l|^2 ;\end{equation}
+
+(ii) $|\Rm^\rho_l(\om)|\to|\Rm_{ml}(\om)|$ for $\rho\to\infty$, uniformly on $B'$ for each $l$;
+
+(iii) there is $\eta_1>0$, depending on $\rho$, such that $M_l,\tau_l,h_l,\Rm^\rho_l$ are analytic in $\om$ for $|\im\om|\le\eta_1$ around $B'$, for all $l$. There $h_l$ is analytic in $r$ on $r_+\le r\le\rho$, and $\tau_l\,\partial_r^jh_l$ and $\Rm^\rho_l$ are at most $C_\rho(1+|\la_{ml}|)^{C_j}$.
+
+If $k>0$ on $B'$, then $|\Rm_l^\rho|\le1$ on $B'$, and \textup{(Q1)} is not used.
+\end{lemma}
+\begin{proof} The last equation in (\ref{tau}) is (\ref{flux}) divided by $p|o|^2$, since $\tau_l=p(\rho)^{-1/2}o^{-1}$. Let $dz=dr/\Delta$. Then $p\,\partial_x=\partial_z$, and (\ref{rad}) reads
+\begin{equation}\label{P}R_{zz}=-PR,\qquad P=\mathcal K^2-\la\Delta,\qquad\mathcal K=p\,\om-am .\end{equation}
+
+\emph{Step 1: small $\la$ or $k>0$.} If $k>0$ on $B'$, then (\ref{flux}) gives $p|o|^2\ge\om k>0$ for all $l$. If $k<0$ consider first the finitely many $l$ with $\la\le\la_2$, where $\la_2$ will depend on $a,m,B'$ only. For $\rho\to\infty$ we have $|o|=\om|\alpha|/\rho+O(\rho^{-2})$, $|\iota|=\om|\beta|/\rho+O(\rho^{-2})$ uniformly on $B'$, and $\alpha\ne0$ by (Q1). This gives (i) for these $l$ if $\rho\ge\rho_1$, and also (ii), for both signs of $k$.
+
+\emph{Step 2: large $\la$, up to the outer zero of $P$.} Here $\om$ may be complex, $|\im\om|\le\eta_1$; then $\la$ is complex too, with $|\im\la|\le C\eta_1$. Let $\xi=\la(r-r_+)$. For $\la\to\infty$ and bounded $\xi$ the equation (\ref{P}) tends to
+\[(\xi\partial_\xi)^2R=\Bigl(\frac\xi{r_+-r_-}-\frac{\mathcal K(r_+)^2}{(r_+-r_-)^2}\Bigr)R,\]
+with errors $O(1/\la)$, uniformly for $\om$ near $B'$. The solution with the behaviour of $\Rup$ is a multiple of the Bessel function $I_\nu(s)$, $\nu=ik/\kappa$, $s=2\xi^{1/2}(r_+-r_-)^{-1/2}$. For real $\om$ the factor lies between two constants; for complex $\om$ it may behave like a power of $|\la|$, but it drops out of $R_z/R$, and (\ref{grow}) below is used for real $\om$ only. Since $sI_\nu'(s)/I_\nu(s)=s-\frac12+O(1/s)$ uniformly in $\nu$, we can fix $s_0$ such that at $s=s_0$ the function $Y=\re(R_z/R)$ is at least $\frac14(r_+-r_-)s_0$, and such that $|\mathcal K^2|\le\frac14|\la\Delta|$ between $s=s_0$ and $r=3$ if $\la$ is large. As long as $R\ne0$,
+\begin{equation}\label{ricc}Y_z=-\re P-Y^2+\bigl(\im(R_z/R)\bigr)^2\ \ge\ -\re P-Y^2 .\end{equation}
+Comparison with $c(\re\la\,\Delta)^{1/2}$, $c$ small, gives $Y\ge c(\re\la\,\Delta)^{1/2}$ from $s=s_0$ to $r=3$, and $Y>0$ as long as $\re P<0$. In particular $|R|$ increases there. Since $\int\Delta^{1/2}dz=\int\Delta^{-1/2}dr$,
+\begin{equation}\label{grow}|R(3)|\ge ce^{c\sqrt\la},\qquad Y(3)\,|R(3)|\ge ce^{c\sqrt\la}.\end{equation}
+
+\emph{Step 3: large $\la$, real $\om$, all $\rho$.} Let $\la\ge\la_2$. For large $\la$ the function $P$ has one zero $r_*$ in $r\ge3$, with $c\sqrt\la\le r_*\le C\sqrt\la$, $P<0$ between $s=s_0$ and $r_*$, and $P_r\ge\om r\,\mathcal K>0$ for $r\ge r_*$; this follows from $\mathcal K=\om r^2(1+O(r^{-2}))$ and $\la=\mathcal K^2/\Delta$ at $r_*$. Up to $r_*$ the function $|R|$ is convex in $z$, because $|R|_{zz}=-P|R|+(\im\bar RR_z)^2/|R|^3$. We claim
+\begin{equation}\label{large}p(\rho)(|o|^2+|\iota|^2)=\frac1{2p}\bigl(p^2\om^2|R|^2+|R_z|^2\bigr)(\rho)\ \ge\ ce^{c\sqrt\la}\qquad\text{for all }\rho\ge3,\end{equation}
+with constants that do not depend on $\rho$. For $\rho\le r_*$ this follows from $|R(\rho)|\ge|R(3)|$. At $r_*$ we have $|R_z|\ge|R|_z\ge ce^{c\sqrt\la}$ by convexity and (\ref{grow}). For $r\ge r_*$ the function $|R_z|^2+P|R|^2$ increases, since its derivative is $P_z|R|^2$. As $P\le\mathcal K^2\le Cp^2\om^2$ and $p(\rho)\le C\la$ for $\rho\le2r_*$, (\ref{large}) holds for these $\rho$ with a smaller $c$. For $r\ge r_1=2r_*$ let $J=(|R_z|^2+P|R|^2)P^{-1/2}$ and $Z=\re(\bar RR_z)$. Then $|Z|\le\frac12J$ and
+\begin{equation}\label{adiab}\Bigl(J+\tfrac12P_zP^{-3/2}Z\Bigr)_z=\tfrac12\bigl(P_zP^{-3/2}\bigr)_zZ .\end{equation}
+Here $P\ge c\,\om^2r^4$, $P_zP^{-3/2}=O(1/\om r)$, $(P_zP^{-3/2})_z=O(1/\om)$ and $dz=dr/\Delta$. So the terms with $Z$ change $J$ by a relative amount $O(1/\om r_1)=O(\la^{-1/2})$, and $J(\rho)\ge\frac12J(r_1)\ge ce^{c\sqrt\la}$. Since $cp\,\om\le P^{1/2}\le Cp\,\om$ for $r\ge r_1$, this gives (\ref{large}) for $\rho\ge r_1$.
+
+By (\ref{flux}) $p(|o|^2-|\iota|^2)=\om k$ is bounded. So (\ref{large}) gives $o\ne0$ for $\la\ge\la_2$, if $\la_2$ is large. This proves (i). For $k>0$ nothing of this step is needed.
+
+\emph{Step 4: the strip.} For fixed $\rho$ let $\la$ be so large that $\mathcal V=\re\la\,\Delta p^{-2}-\re(\om-mw)^2\ge1$ on $3\le r\le\rho$. Multiply (\ref{rad}) by $\bar R$ and integrate by parts:
+\begin{equation}\label{barrier}\int_{r=3}^{r=\rho}p\bigl(|R_x|^2+\mathcal V|R|^2\bigr)dx+Y(3)|R(3)|^2=\re\bigl(p\bar RR_x\bigr)(\rho),\qquad Y(3)>0 .\end{equation}
+If $o=0$, then $R_x=-i\om R$ at $\rho$ and the right side is $p\im\om\,|R(\rho)|^2$, which for small $\eta_1$ is less than half of the integral. So $o\ne0$. For $R=M_l$ we have $R_x=-2p(\rho)^{-1/2}-i\om R$ at $\rho$, and (\ref{barrier}) gives $|M_l|\le C_\rho$ on $3\le r\le\rho$. By Step 2 $|M_l|$ is at most $|M_l(3)|$ between $s=s_0$ and $r=3$, and for $s\le s_0$ the comparison with $I_\nu$ gives $|\tau_lh_l|\le C_\rho(1+|\la|)^C$; the same follows for the derivatives from the differential equation. For the remaining finitely many $l$ the function $o$ is analytic near $B'$ and has no zero on $B'$, hence none in a narrow strip.
+\end{proof}
+
+\section{Packets}\label{sec:packets}
+Fix $(m,l)\in\BB$, $b\in B_{ml}$, $s\in I$. Let $g_*(t)=\pi^{-1/4}T^{-1/2}e^{-t^2/2T^2}$ and $\hat g_*(\xi)=\int g_*e^{-i\xi t}dt$, so that $\int|\hat g_*|^2=2\pi$. Let $\vt\in C_c^\infty(-2\delta_1,2\delta_1)$ be $1$ on $[-\delta_1,\delta_1]$. We write $S_{l'}(\om)$ for $S_{ml'}(\om;\theta)$, and $c_{l'}(\om)$ as in Lemma \ref{angular}. For $r_+<r\le\rho$ let
+\begin{equation}\label{Psi}\Psi=\frac1{2\pi}\int d\om\,\vt(\om-b)\,\hat g_*(\om-b)\,e^{i\om t-i(\om-b)s}\,e^{-im\varphi}\,\frac{i\om}2\sum_{l'\ge|m|}c_{l'}(\om)\,S_{l'}(\om)\,\overline{M_{l'}(\om,r)} .\end{equation}
+This is a superposition of complex conjugates of modes with real frequencies, so $\Box_g\Psi=0$. The sum converges with all derivatives by Lemmas \ref{angular} and \ref{radial}. It is needed because $S_l(\om)$ changes with $\om$.
+
+\textbf{Size.} Let $\mathcal Y=v-s-\kappa^{-1}\ln(r-r_+)$, and let $\partial$ stand for $\partial_v$, $(r-r_+)\partial_r$, $\partial_\theta$, $\partial_{\varphi_+}$. Then $|\partial^j\Psi|\le C_\rho$, and
+\begin{equation}\label{decay}|\partial^j\Psi|\le\varepsilon\,(1+|\mathcal Y|)^{-n}\quad\text{where }|\mathcal Y|\ge D/8,\text{ with a negligible }\varepsilon .\end{equation}
+Indeed, $\om t-kx=\om v-2\om x+m\OH x$ and $2x=\kappa^{-1}\ln(r-r_+)+{}$a smooth function on $[r_+,\rho]$. So the integrand is $\vt\,\hat g_*(\om-b)\,e^{i\om\mathcal Y}$ times a function that is analytic in $\om$ in the strip and bounded there by $C_\rho$, after summation over $l'$; here $\overline{M_{l'}(\om,r)}$ is continued as $\overline{M_{l'}(\bar\om,r)}$. Replace $\om$ by $\om\pm i\eta_1\vt_1(\om-b)$ with the sign of $\mathcal Y$, where $\vt_1$ is $1$ near $0$ and supported where $\vt=1$, and $\eta_1$ is small against $\delta_1$. Where $\vt_1=1$ the integrand gains the factor $e^{-\eta_1|\mathcal Y|+\eta_1^2T^2/2}$, which is negligible for $|\mathcal Y|\ge D/8$ with a factor $e^{-\eta_1|\mathcal Y|/2}$ to spare. Elsewhere $|\hat g_*|\le CT^{1/2}e^{-cT^2}$, which is negligible, and integrations by parts along the path give the powers of $1+|\mathcal Y|$.
+
+\textbf{At the sphere.} There $\mathcal Y=t-s+O_\rho(1)$. Let $\Psi_x=\partial_t\chi_1$, where $\chi_1$ is obtained from $\Psi_x$ by division by $i\om$ under the integral. By (\ref{oi}) the function $M=M_{l'}$ satisfies $\frac12(-i\om M-M_x)=p(\rho)^{-1/2}$ and $\frac12(-i\om M+M_x)=p(\rho)^{-1/2}\Rm^\rho_{l'}$ at $r=\rho$. So
+\begin{equation}\label{q}\Psi-\chi_1=p(\rho)^{-1/2}\bigl[g(t-s)e^{ibt}S_l(b)e^{-im\varphi}+e_1\bigr],\qquad e_1\text{ negligible with derivatives,}\end{equation}
+because $\sum_{l'}c_{l'}(\om)S_{l'}(\om)=S_l(b)$, and
+\begin{equation}\label{qin}\Psi+\chi_1=\frac{e^{-im\varphi}}{2\pi\,p(\rho)^{1/2}}\int d\om\,\vt\,\hat g_*(\om-b)\,e^{i\om t-i(\om-b)s}\sum_{l'}c_{l'}(\om)\,\overline{\Rm^\rho_{l'}(\om)}\,S_{l'}(\om).\end{equation}
+The sum over $l'$ in (\ref{qin}) is $\overline{\Rm^\rho_l(b)}S_l(b)$ at $\om=b$ and smooth. The rest is $(\om-b)$ times a function that is analytic in the strip. Therefore
+\begin{equation}\label{qin2}p(\rho)^{1/2}(\Psi+\chi_1)=\Bigl[\overline{\Rm^\rho_l(b)}\,g(t-s)S_l(b)+T^{-1}\gamma(t-s;b,\theta)\Bigr]e^{ibt-im\varphi}+e_2,\end{equation}
+where $e_2$ is negligible, $\gamma$ is supported in $|t-s|\le\frac3{16}D$, and $|\partial_t^j\partial_b^i\gamma|\le C_\rho T^{-1/2-j}(1+|t-s|/T)^{-8}$. (Outside $|t-s|\le D/8$ the function is negligible by the argument for (\ref{decay}).)
+
+\begin{lemma}\label{green} Let $\chi(v)$ rise from $0$ to $1$ on $[1,2]$ and fall from $1$ to $0$ on $[L_0-2,L_0-1]$, and let $f=[\Box_g,\chi]\Psi$ for $r_+<r<\rho$ and $f=0$ elsewhere. If $L_0=\infty$, let $\chi$ fall at a sufficiently late time instead. Then
+\begin{equation}\label{split}\begin{gathered}\Qo=\overline{\Rm^\rho_l(b)}\,\Qi+T^{-1}Q_1+\phi(f)\Omega+e_3,\\ Q_1=p(\rho)^{1/2}\int\gamma(t-s;b,\theta)\,e^{ibt-im\varphi}\,(\Xin\phi)\,\Omega\,dt\,dS,\end{gathered}\end{equation}
+with $\Qo,\Qi$ from \textup{(\ref{Q})} and $\norm{e_3}$ negligible.
+\end{lemma}
+\begin{proof} The current $j=\phi\,\nabla\Psi-\Psi\,\nabla\phi$ is conserved for $r_+<r<\rho$. Its flux through $r=r'$ is $\int p(\phi\Psi_x-\Psi\phi_x)\,dt\,dS$ at $r=r'$. For $r'\to r_+$ this tends to $0$ on bounded sets of $v$: the functions $\Psi$, $(r-r_+)\partial_r\Psi$, $\partial_v\Psi$, $\partial_{\varphi_+}\Psi$ tend to $0$ by (\ref{decay}), because $\mathcal Y\to\infty$, and $W(\bar h,\cdot)$ is smooth up to the horizon for each test function $h$. So the divergence theorem for $\chi j$ gives, after an integration by parts,
+\[p(\rho)\int\chi\,(\phi\Psi_x-\Psi\phi_x)\,dt\,dS=\int\phi f\,dV-\text{(terms with }\Psi\phi\,\chi'\text{ at }r=\rho).\]
+The last terms are negligible by (\ref{decay}) and Lemma \ref{sphere}(c), because $|t-s|\ge D$ where $\chi'\ne0$. On the left write $\Psi_x=\partial_t\chi_1$ and integrate by parts in $t$; again the terms with $\chi'$ are negligible. With $\partial_t\phi=\Xin\phi+\Xout\phi$ and $\phi_x=\Xin\phi-\Xout\phi$ the left side becomes
+\[p(\rho)\int\chi\bigl[(\Psi-\chi_1)\,\Xout\phi-(\Psi+\chi_1)\,\Xin\phi\bigr]dt\,dS .\]
+Insert (\ref{q}) and (\ref{qin2}); $\chi=1$ on the supports of $g(t-s)$ and $\gamma$. The terms with $e_1,e_2$ are negligible by Lemma \ref{sphere}(c), summed over unit intervals of $t$. The identity holds after pairing with $\phi(\bar h)\Omega$ for all $h$. In this pairing the integral with $f$ converges absolutely, because $\partial_r\Psi=O\bigl((r-r_+)^{-1}|\ln(r-r_+)|^{-n}\bigr)$ at the horizon by (\ref{decay}). But $f$ is not square integrable there, so Lemma \ref{crude} alone does not give a vector. By Lemma \ref{sphere} all other terms are vectors in the Hilbert space. Hence the integral with $f$ defines a vector too, and this is the meaning of $\phi(f)\Omega$. For the square integrable parts of $f$ it is the vector of Lemma \ref{crude}, for the singular part that of Lemma \ref{hor} below.
+\end{proof}
+
+\section{The horizon}\label{sec:horizon}
+Near the part $1\le v\le2$ of the horizon we use the coordinates $v,\theta$ and
+\begin{equation}\label{U}U=-(r-r_+)e^{-\kappa(v-1)},\qquad\ps=\varphi_+-\OH(v-1).\end{equation}
+\begin{lemma}\label{coord} For $v$ in a bounded interval
+\[\begin{gathered}g^{UU}=O(U^2),\qquad g^{U\ps}=O(U),\qquad\Box_gU=O(U),\\ g^{Uv}=-\frac{p(r_+)}\Sigma e^{-\kappa(v-1)}+O(U),\qquad\sqrt{|g|}=\Sigma\sin\theta\,e^{\kappa(v-1)},\end{gathered}\]
+and $\Psi=e^{-im\ps}(F(U,\theta)+F_1)$, where with real affine functions $\varpi(\om)$
+\begin{equation}\label{Fdef}F=\frac1{2\pi}\int d\om\,\vt\,\hat g_*(\om-b)\,e^{-i(\om-b)s}\,\frac{i\om}2\sum_{l'}\frac{c_{l'}S_{l'}(\om)\overline{\tau_{l'}(\om)}}{p(r_+)^{1/2}}\,e^{i\varpi(\om)}|U|^{-ik/\kappa},\end{equation}
+which does not depend on $v$, and $|\partial^jF_1|\le C_\rho|U|$, with a negligible factor $\varepsilon$ in addition where $|\mathcal Y|\ge D/8$.
+\end{lemma}
+\begin{proof} Put $y=r-r_+$, $e=e^{-\kappa(v-1)}$. From (\ref{ginv}) and $dU=\kappa ye\,dv-e\,dr$, $d\ps=d\varphi_+-\OH dv$,
+\[\Sigma g^{UU}=e^2\bigl(\Delta-2\kappa yp+\kappa^2y^2a^2\sin^2\theta\bigr),\qquad\Sigma g^{U\ps}=-e\,(a-\OH p)+\kappa ye\,(a-\OH a^2\sin^2\theta).\]
+Here $\Delta-2\kappa yp=y\,[(r-r_-)-(r_+-r_-)p(r)/p(r_+)]=O(y^2)$ and $a-\OH p(r)=O(y)$. The other statements on the metric are read off in the same way; $\Sigma\,\Box_gU=\partial_v(\Sigma g^{vU})+\partial_r(\Sigma g^{rU})$ in the coordinates $(v,r,\theta,\varphi_+)$, and this vanishes at $y=0$. For the packet, $2x=\kappa^{-1}\ln y+q_1(r)$ and $\int_\rho^r(a/\Delta)dr=\OH x+q_2(r)$ with functions $q_1,q_2$ that are smooth at $r_+$, because $a=\OH p(r_+)$. Hence the phase of a mode in (\ref{Psi}) is
+\[\om t-m\varphi-kx=\om v-m\varphi_+-2kx+mq_2=\om-m\ps-\frac k\kappa\ln|U|-kq_1+mq_2 .\]
+At $r=r_+$ this gives (\ref{Fdef}). The difference has a factor $y$, with coefficients that are polynomially bounded in $\la_{ml'}$ by Lemma \ref{radial}(iii), and is estimated like $\Psi$.
+\end{proof}
+So frame dragging is taken into account exactly by the angle $\ps$: near the horizon the packet is a function of $U$ and $\theta$ times $e^{-im\ps}$, for $1\le v\le2$ without any change.
+
+For functions $F(U,\theta)$ with support in $U\le0$ put
+\begin{equation}\label{X}\begin{gathered}X(F)=2p(r_+)\int dU\,dv\,dS\;\chi'(v)\,F(U,\theta)\,e^{-im\ps}\,\partial_U\phi\,\Omega,\\ V(F)=\frac{p(r_+)}\pi\int dS\int_0^\infty\beta\,|\hat F(-\beta,\theta)|^2d\beta,\end{gathered}\end{equation}
+where $\hat F(\beta)=\int Fe^{-i\beta U}dU$ and $\chi$ is only the rising part, and
+\[\nu(F)^2=\sum_{i+j\le2}\int dU\,dS\,\bigl|(U\partial_U)^i\nabla^j(Fe^{-im\ps})\bigr|^2,\]
+$\nabla$ the gradient on the unit sphere with coordinates $\theta,\ps$.
+\begin{lemma}\label{hor} There is $c_0>0$, depending on $a$ and $m$, such that for $\varsigma=c_0E^{-1/4}$ and all $F$ with support in $-\varsigma/2\le U\le0$, $\nu(F)<\infty$ and $\nu_0(F)^2:=\int\bigl(|F|^2+|U\partial_UF|^2\bigr)|U|^{-1}dU\,dS<\infty$
+\begin{equation}\label{horeq}\bigl|\,\norm{X(F)}-V(F)^{1/2}\bigr|\le C\,E^{3/8}\,\nu(F).\end{equation}
+\end{lemma}
+\begin{proof} In the variable $u$ of (\ref{sinh}) below, $V$ is a quadratic form with a weight that is at most $C(1+|\xi|)$, so $V(F)\le C\,\nu_0(F)^2$. If we multiply $F$ by a cut-off function of $j^{-1}\ln|U|$ and smooth it, we get smooth functions $F_j$ that vanish near $U=0$ and tend to $F$ with respect to $\nu$ and $\nu_0$. By (\ref{horeq}) for the differences the vectors $X(F_j)$ converge, and $X(F)$ is their limit. So we may assume that $F$ is smooth and vanishes near $U=0$. Let $g_1(U)$ be a real window with support in $|U|\le\varsigma$, $g_1=1$ for $|U|\le\frac34\varsigma$. Write $F=F_++F_-$, where $F_\pm$ contain the frequencies $\beta>0$ and $\beta<0$ in $U$. Since $F=g_1F$, $X(F)=X(g_1F_+)+X(g_1F_-)$, with the obvious meaning for functions that do not vanish for $U>0$.
+
+\emph{Step 1: the energy bounds one half of the frequencies.} The curves $U\mapsto(U,v=\sigma+U,\theta,\ps)$ are time-like for $|U|\le\varsigma$, $c_0$ small: at $U=0$ the vector $\partial_U$ is light-like and ingoing, $\partial_v$ (with $U,\theta,\ps$ fixed) is the light-like generator of the horizon, and both are future directed. Divide lengths by $\varsigma$ in Lemma \ref{qei}. By (B) $\ev{(\partial_U\phi)^2}\le CE$ near the horizon, because $g(\partial_U,\partial_U)=0$. So the vectors
+\[k_\sigma(\beta)=\int g_1(U)\chi'(\sigma+U)e^{i\beta U}\,(\partial_U\phi)(U,\sigma+U,\theta,\ps)\,\Omega\,dU\]
+satisfy $\int_0^\infty\norm{k_\sigma}^2d\beta\le C(\varsigma E+\varsigma^{-3})\le CE^{3/4}$ for all $\sigma,\theta,\ps$. Since $dU\,dv=dU\,d\sigma$,
+\[X(g_1F_+)=2p(r_+)\int d\sigma\,dS\,e^{-im\ps}\int_0^\infty\frac{d\beta}{2\pi}\hat F(\beta,\theta)\,k_\sigma(\beta),\qquad\norm{X(g_1F_+)}\le CE^{3/8}\norm F_{L^2}.\]
+The complex conjugate of $F_-$ has positive frequencies. So the same bound holds for the vector $X^*$ that is defined with the complex conjugate of $g_1F_-e^{-im\ps}$.
+
+\emph{Step 2: the commutator.} Let $h=g_1F_-$ and $Z=h\,e^{-im\ps}$. By an integration by parts in $U$, $X(h)=\phi(f_0)\Omega$ with $f_0=-2p(r_+)\sin\theta\,|g|^{-1/2}\chi'(v)\,\partial_UZ$, and $X^*=\phi(\bar f_0)\Omega$. So
+\begin{equation}\label{com}\norm{X(h)}^2=\norm{X^*}^2+i\mathcal E(\bar f_0,f_0).\end{equation}
+The operator $U\partial_U$ commutes with the projection to negative frequencies, because this projection commutes with dilations. So $\nu(h)\le C\nu(F)$, and by Lemma \ref{coord}, for $v$ in a bounded interval,
+\begin{equation}\label{err}\norm{\Box_gZ}_{L^2}\le C\nu(F),\qquad\norm{[\Box_g,\chi]Z-f_0}_{L^2}\le C\nu(F).\end{equation}
+In both expressions $\partial_U$ occurs only as $U\partial_U$, or twice as $U^2\partial_U^2$. The function $t_*=v-r$ is a time function on $\M$, since $\Sigma\,g^{-1}(dt_*,dt_*)=a^2\sin^2\theta-r^2-a^2-2r<0$, and on the support of $Z$ it differs from $v-r_+$ by $O(\varsigma)$ for bounded $v$. Let $\Er,\Ea$ be the retarded and advanced solution operators of $\Box_g$. Multiply $\chi Z$ by a function of $v$ that is $1$ for $v\le3$ and $0$ for $v\ge4$, and $(1-\chi)Z$ by one that is $1$ for $v\ge0$ and $0$ for $v\le-1$. By causality this does not matter for $1\le v\le2$. So there
+\[\Er[\Box_g,\chi]Z=\chi Z-\Er(\chi\,\Box_gZ),\qquad\Ea[\Box_g,\chi]Z=-(1-\chi)Z+\Ea((1-\chi)\Box_gZ),\]
+up to these cut-offs in the last terms, and the energy estimate gives $(\Er-\Ea)[\Box_g,\chi]Z=Z+Z_1$, $\norm{Z_1}_{H^1}\le C\nu(F)$. By (\ref{err}) the same holds with $f_0$ in place of $[\Box_g,\chi]Z$. The commutator function is $\mathcal E=\pm(\Er-\Ea)$. In the pairing with $\bar f_0$ the function $Z_1$ is differentiated once with respect to $U$ after an integration by parts, so it contributes at most $C\norm h_{L^2}\norm{Z_1}_{H^1}\le C\nu(F)^2$. The main term is
+\[\pm i\int\bar f_0Z\,dV=\pm2ip(r_+)\int dS\,dU\,\bar h\,\partial_Uh .\]
+Replace $h$ by $F_-$: for $|U|\ge\frac34\varsigma$ we have $|F_-|\le C\norm F_{L^1(dU)}/|U|\le C\varsigma^{1/2}\norm F_{L^2(dU)}/|U|$ and $|\partial_UF_-|\le C\varsigma^{1/2}\norm F_{L^2(dU)}/U^2$, so the error is at most $C\varsigma^{-1}\nu(F)^2\le CE^{1/4}\nu(F)^2$. Since $F_-$ has the frequencies $-\beta<0$, $2ip(r_+)\int\bar F_-\partial_UF_-\,dU\,dS=V(F)$. The sign in front must be $+$, because otherwise (\ref{com}) would be negative for suitable $F$. (This is the sign of the short-distance form $-\frac1{4\pi p(r_+)}(U-U'-i0)^{-2}$ of $\ev{\partial_U\phi\,\partial_{U'}\phi}$ on the horizon.) Altogether $|\norm{X(h)}^2-V(F)|\le CE^{3/4}\nu(F)^2$, and with Step 1 this gives (\ref{horeq}).
+\end{proof}
+
+\begin{lemma}\label{thermal} With $f$ from Lemma \textup{\ref{green}}, $\bigl|\,\norm{\phi(f)\Omega}-V^{1/2}\bigr|$ is negligible, where
+\begin{equation}\label{V}V=\frac1{4\pi}\int d\om\,\vt(\om-b)^2|\hat g_*(\om-b)|^2\sum_{l'}|c_{l'}(\om)|^2\,\frac{\om\,(1-|\Rm^\rho_{l'}(\om)|^2)}{e^{k/\Tem}-1},\end{equation}
+and every term of the sum is $\ge0$, for both signs of $k$.
+\end{lemma}
+\begin{proof} \emph{The part $1\le v\le2$.} Let $\zeta(U)$ be $1$ for $|U|\le\varsigma/4$ and $0$ for $|U|\ge\varsigma/2$. On this part $\mathcal Y=1-s-\kappa^{-1}\ln|U|$ and $s\ge2D$. So $\mathcal Y\le-D$ if $|U|\ge e^{-\kappa D/2}=:\eta$ and $D\ge2$. If $C_1$ is large, $\eta\le\varsigma/4$. Where $\zeta\ne1$ we have $r-r_+\ge c\varsigma$, so the derivatives of $\Psi$ in a regular frame are at most $\varsigma^{-1}$ times a negligible number, and by Lemma \ref{crude} this part contributes a negligible vector. For the rest we use Lemma \ref{coord}. In $\zeta f$ the terms with $F_1$, those with $\zeta'$, and those without the derivative $g^{Uv}\partial_UF$ at $U=0$ are bounded functions for $|U|\le\eta$ and negligible for $|U|\ge\eta$. Their $L^2$ norm is at most $C_\rho\eta^{1/2}$ plus a negligible number, and Lemma \ref{crude} gives a vector of norm at most $C_\rho(E\eta)^{1/2}$ plus a negligible number. This is negligible because $\eta\le e^{-\kappa C_1(1+\ln E)/2}$. There remains, after an integration by parts in $U$, the vector $X(\zeta F)$. In the same way $\nu(\zeta F)\le C_\rho\eta^{1/2}$ plus a negligible number. By (\ref{decay}) also $\nu_0(\zeta F)<\infty$. So Lemma \ref{hor} gives $\norm{X(\zeta F)}=V(\zeta F)^{1/2}$ up to a negligible number.
+
+\emph{The late part of $\chi$.} Let $v_1$ be the time at which $\chi$ begins to fall. We use (\ref{U}) with $v-v_1$ in place of $v-1$. Then $\mathcal Y\ge D$ on the whole part, and all functions are negligible, with the factor $(1+|\ln|U||)^{-n}$. Lemmas \ref{hor} and \ref{crude} show that the vector is negligible.
+
+\emph{Calculation of $V(F)$.} Put $U=-e^{-\kappa u}$. For functions with support in $U<0$
+\[\frac1{4\pi}\int_0^\infty\beta|\hat F(-\beta)|^2d\beta=-\frac1{4\pi}\iint\frac{\bar F(U)F(U')}{(U-U'-i0)^2}\,dU\,dU',\]
+and
+\begin{equation}\label{sinh}-\frac1{4\pi}\,\frac{dU}{du}\frac{dU'}{du'}\,\frac1{(U-U'-i0)^2}=-\frac{\kappa^2}{16\pi}\sinh^{-2}\frac{\kappa(u-u'-i0)}2=\int_\R\frac{\xi}{4\pi(1-e^{-\xi/\Tem})}\,e^{-i\xi(u-u')}d\xi .\end{equation}
+By (\ref{Fdef}) $F=\int\mathsf c(k,\theta)e^{iku}dk$. So $\xi=-k$, and
+\[V(F)=4p(r_+)\,(2\pi)^2\int dS\int dk\,|\mathsf c(k,\theta)|^2\,\frac{k}{4\pi(e^{k/\Tem}-1)} .\]
+The functions $S_{l'}(\om)e^{-im\ps}$ with the same $\om$ are orthonormal, so
+\[(2\pi)^2\int|\mathsf c(k,\theta)|^2dS=\vt(\om-b)^2\,|\hat g_*(\om-b)|^2\,\frac{\om^2}{4p(r_+)}\sum_{l'}|c_{l'}|^2|\tau_{l'}|^2,\qquad\om=k+m\OH,\]
+and (\ref{tau}) gives (\ref{V}). In the variable $u$ the weight is at most $C(1+|\xi|)$. So the change from $F$ to $\zeta F$, which concerns the set where $F$ and its derivatives with respect to $u$ are negligible, changes $V$ by a negligible number. The signs of $1-|\Rm^\rho_{l'}|^2=\om k|\tau_{l'}|^2$ and of $e^{k/\Tem}-1$ agree.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+\subsection{Theorem \ref{main}}
+\emph{Choice of the modes.} Choose $\BB$ with
+\begin{equation}\label{choice}\frac1{2\pi}\sum_{(m,l)\in\BB}\int_{B_{ml}}b\,N_{ml}(b)\,db\ \ge\ \Bigl(1-\frac d8\Bigr)L_E ,\end{equation}
+for (b) with $L_E^+$ and $B_{ml}\subset(m\OH,\infty)$. Then choose $\delta_1$, then $\rho_0$, then $\eta_1$ for a given $\rho\ge\rho_0$, then $T_0$ and $K$, then $C_1$. All these numbers depend on $a,d,\rho$ only.
+
+\emph{Notation.} For a family of vectors $Q=Q(s,b,m,l)$ let $|Q|^2=\sum_{(m,l)}\int_Ids\int_{B_{ml}}db\,\norm Q^2$. For fixed $b$ the functions $S_{ml}(b;\theta)e^{-im\varphi}$, for all $l\ge|m|$, are an orthonormal basis of $L^2(S^2,dS)$. In (\ref{low}) with $g_2=g(\cdot-s)$ (up to a constant factor) we expand $V(b;\cdot)$ in this basis for each $b>0$ and drop all terms outside $\BB$ and all $b\le0$. \emph{These terms are not negative; this is the place where the energy is better than the angular momentum.} With $\mu_*=\min\mu(\rho b)$ over the sets $B_{ml}$, which tends to $1$ for $\rho\to\infty$, integration over $s\in I$ gives
+\begin{equation}\label{FQ}\int G\,\Fo\,dv\ge\frac{\mu_*}\pi|\Qo|^2-\frac{C_0}{\rho^2}|I|,\qquad\int G\,\Fi\,dv\ge\frac{\mu_*}\pi|\Qi|^2-\frac{C_0}{\rho^2}|I| .\end{equation}
+
+\emph{The weights.} Since $G_D-G=\int_{I_D\setminus I}g(\cdot-s)^2ds$ and $|I_D\setminus I|=D\le|I|$, (\ref{low}) gives
+\begin{equation}\label{GD}\int G\,\Fi\,dv\le\int G_D\,\Fi\,dv+\frac{C_0}{\rho^2}|I|,\qquad\int G_D\,\Fi\,dv\ge-\frac{2C_0}{\rho^2}|I| .\end{equation}
+
+\emph{The term $Q_1$.} We claim
+\begin{equation}\label{Q1}|Q_1|^2\le C_\rho\Bigl(\int G_D\,\Fi\,dv+C_\rho|I|\Bigr).\end{equation}
+Let $g_3(t)=cT^{-1/2}(1+t^2/T^2)^{-1}\chi_1(t)$ with a cut-off $\chi_1$ that is $1$ for $|t|\le\frac3{16}D$ and $0$ for $|t|\ge\frac14D$, and $\gamma(t;b,\theta)=\mathsf m(t;b,\theta)\,g_3(t)$. Then $|\partial_t^j\mathsf m|\le C_\rho T^{-j}(1+|t|/T)^{-6}$. By the Cauchy--Schwarz inequality on the sphere and since multiplication by $\mathsf m$ is a convolution in $\beta$ with a kernel of size $C_\rho T(1+T|\beta-b|)^{-8}$, for $b\in B_{ml}$, which is a compact set in $(0,\infty)$,
+\[\int_{B_{ml}}\norm{Q_1}^2db\le C_\rho\int_\R w_1(\beta)^2\int\Bigl\|\int g_3(t-s)e^{i\beta t}(\Xin\phi)\Omega\,dt\Bigr\|^2dS\,d\beta .\]
+(Here the common window $g_3$ is taken out before the integration over the sphere, because $\Fi$ is defined only after this integration and $\ev{(\Xin\phi)^2}$ has no sign.) By (\ref{up}) the right side is at most $C_\rho(\int g_3(v-s)^2\Fi\,dv+1)$. Let $G_3=\int_Ig_3(\cdot-s)^2ds$. It vanishes at distance $D/4$ from $I$, and $G_D=1$ at all points whose distance from $I$ is at most $D/4$. With $C_3=1+\sup G_3$
+\[C_3G_D-G_3=G_D\,(C_3-G_3)=\int_{I_D}\bigl[g(\cdot-s)\,(C_3-G_3)^{1/2}\bigr]^2ds ,\]
+and the functions in brackets are admissible in (\ref{low}) up to a constant. So $\int G_3\Fi\,dv\le C_3\int G_D\Fi\,dv+C|I|$, which proves (\ref{Q1}).
+
+\emph{The main term.} Let $H=\phi(f)\Omega$. In (\ref{V}) keep the term $l'=l$ only. By Lemma \ref{radial}(ii) and since $|\hat g_*|^2/2\pi$ is a probability density of width $1/T$ around $0$, for $\rho_0$ and then $T_0$ large
+\begin{equation}\label{Vlow}V\ \ge\ \Bigl(1-\frac d{16}\Bigr)\frac b2N_{ml}(b)\qquad\text{for all }(m,l)\in\BB,\ b\in B_{ml},\end{equation}
+because $N_{ml}$ is continuous and positive on $B_{ml}$. By Lemma \ref{thermal} and (\ref{choice})
+\begin{equation}\label{Hlow}\frac1\pi|H|^2\ge\Bigl(1-\frac d4\Bigr)L_E|I| .\end{equation}
+
+\emph{End of the proof.} By (\ref{split}), $|H|\le|\Qo|+X$ with $X\le\Rm_*|\Qi|+T^{-1}|Q_1|+{}$a negligible number times $|I|^{1/2}$, where $\Rm_*$ is the largest value of $|\Rm^\rho_l(b)|$ on $\BB$. For $\rho_0$ large $\Rm_*^2\le1.1\,\Rm^2$ by Lemma \ref{radial}(ii); in case (b) $\Rm_*\le1$. From $|H|^2\le(1+\frac d3)|\Qo|^2+(1+\frac3d)X^2$ we get
+\[\frac1\pi|\Qo|^2\ge\Bigl(1-\frac d3\Bigr)\frac1\pi|H|^2-\frac3{\pi d}X^2 .\]
+Insert (\ref{Hlow}), (\ref{FQ}), (\ref{Q1}), and $X^2\le1.1\,\Rm_*^2|\Qi|^2+C(T^{-2}|Q_1|^2+\dots)$. The sum of the coefficients of $\int G\Fi$ and $\int G_D\Fi$ is at most $4\Rm^2/d$, if $\rho_0$ and $T_0$ are large. Replace $G$ by $G_D$ and raise the coefficient to $4\Rm^2/d$ with (\ref{GD}). All errors are at most $C(d)\rho^{-2}|I|$, plus $C_\rho T_0^{-2}|I|$, plus a negligible number times $|I|$. So with $\rho_0$, then $T_0$, then $C_1$ large they are at most $\frac d8L_E|I|$ together, and the total loss is less than $d\,L_E|I|$. This is (\ref{thmout}). By (\ref{exact}) $\int G\Phi=\int G\Fo-\int G\Fi$; the last term is estimated by (\ref{GD}), and (\ref{thmE}) follows, since $1\le1/d$. For (b) one uses Lemma \ref{radial} only for sets $B'$ on which $k>0$. \qed
+
+\subsection{Theorem \ref{modes}}
+The upper bound for $V$ in (\ref{V}) is $(1+\delta')\frac b2N_{ml}(b)$ for $\rho_0,T_0$ large, for each $\delta'>0$: by Lemma \ref{angular} the terms with $l'\ne l$ have the factor $|\om-b|^2$, and their sum is $O(T^{-2})$. So by Lemma \ref{thermal}, for each $(m,l)$ and $b$, $\norm H^2$ is $\frac b2N_{ml}(b)$ up to a small relative error. Now
+\[\bigl|\,\norm{\Qo}^2-\norm H^2\bigr|\le\tfrac\delta2\norm H^2+\bigl(1+\tfrac2\delta\bigr)\norm{\Qo-H}^2,\]
+and $\norm{\Qo-H}^2\le1.1\,\Rm_*^2\norm{\Qi}^2+C(T^{-2}\norm{Q_1}^2+\dots)$. Multiply by $|q|/\pi b$, integrate over $s$ and $b$, sum over $\BB$, and use (\ref{Q1}). The coefficient of $\mathcal O_{\mathrm{in}}[|q|]$ is at most $1.21\,(1+2/\delta)\Rm^2\le8\Rm^2/\delta$. The terms with $Q_1$ have the coefficient $C_\rho T_0^{-2}$, which is smaller than $\delta$ if $T_0$ is large; with (\ref{GD}) it is raised to $\delta$, for $\rho_0$ large. \qed
+
+\subsection{A remark on superradiant modes at low temperature}\label{sec:cold}
+The factor in front of $\Fi$ is not optimal. Consider one ideal mode with $0<\om<m\OH$, at infinite distance and with normalised amplitudes. The amplitude at the horizon is then a creation operator: $a_{\mathrm{out}}=\Rm\,a_{\mathrm{in}}+\mathcal T\,b^*$ with $|\Rm|^2-|\mathcal T|^2=1$, $[a_{\mathrm{in}},a_{\mathrm{in}}^*]=[b,b^*]=1$, and for late packets $\ev{b^*b}=n=(e^{|k|/\Tem}-1)^{-1}$ in every Hadamard state. Let $n'=\ev{a_{\mathrm{in}}^*a_{\mathrm{in}}}$. Since $a_{\mathrm{in}}^*b^*=b^*a_{\mathrm{in}}^*$, the Cauchy--Schwarz inequality gives $|\ev{a_{\mathrm{in}}^*b^*}|^2\le n\,(1+n')$, and so
+\[\ev{a_{\mathrm{out}}^*a_{\mathrm{out}}}\ \ge\ |\Rm|^2n'+|\mathcal T|^2(1+n)-2|\Rm||\mathcal T|\sqrt{n\,(1+n')} .\]
+For $n\to0$, that is for $\Tem\to0$, the right side tends to $|\mathcal T|^2+|\Rm|^2n'$: in the limit no incoming quanta can reduce the spontaneous superradiant emission. This is a calculation for one mode, not a theorem on the field.
+
+\section{Numbers and the program}\label{sec:num}
+The proofs do not use a computer. The program \texttt{programs/checks.py} calculates $L_E$ and $L_J=\frac1{2\pi}\sum\int mN_{ml}\,d\om$ in floating-point arithmetic, without error bounds. It integrates (\ref{P}) from the horizon and compares with the asymptotic series at infinity. The results are, with $M=1$:
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ccccccc}
+$a$&$l\le$&$L_E$&$L_J$&$L_E-\OH L_J$&$L_E$ in \cite{TCH}&$\max|\Rm|^2-1$\\\hline
+$0.01$&$3$&$7.436\cdot10^{-5}$&$8.886\cdot10^{-7}$&$+7.44\cdot10^{-5}$&$7.429\cdot10^{-5}$&$2\cdot10^{-8}$\\
+$0.5$&$5$&$7.003\cdot10^{-5}$&$6.414\cdot10^{-5}$&$+6.14\cdot10^{-5}$&$6.996\cdot10^{-5}$&$9.1\cdot10^{-5}$\\
+$0.9$&$7$&$1.040\cdot10^{-4}$&$2.876\cdot10^{-4}$&$+1.38\cdot10^{-5}$&$1.024\cdot10^{-4}$&$2.2\cdot10^{-3}$\\
+$0.99$&$10$&$2.294\cdot10^{-4}$&$6.113\cdot10^{-4}$&$-3.58\cdot10^{-5}$&$2.283\cdot10^{-4}$&$3.6\cdot10^{-3}$
+\end{tabular}\end{center}
+The last column gives the largest value at the frequencies that are used. The partial sums in $l$ converge geometrically, with the ratio $0.40$ at $a=0.99$, where the rest beyond $l=10$ is about $10^{-7}$. The values of $L_E$ agree with those of Taylor, Chambers and Hiscock within $0.1$ percent for $a\le0.5$, $0.5$ percent for $a=0.99$ and $1.5$ percent for $a=0.9$; we have not looked for the reason of the last difference. The values of $L_J$ agree within $1$ percent. The heat $L_E-\OH L_J$ is negative at $a=0.99$, which corresponds to the growth of the area in \cite{TCH}. The program also calculates $1-|\Rm|^2$ in two ways, tests (\ref{flux}) and the limit in Lemma \ref{radial}(ii) for five modes, and tests the first statements of Lemma \ref{coord} symbolically. Four controls must fail and do: the angular velocity of the horizon changed by ten percent, $|k|$ in place of $k$ in the thermal factor, $l(l+1)$ in place of $\la_{ml}$, and the temperature of the hole without rotation.
+
+\section{Search, status, open questions}\label{sec:end}
+\emph{Search.} On 30 December 2026 we looked at titles in INSPIRE and zbMATH on Hawking radiation and superradiance on the Kerr metric, on Unruh's state, at papers that cite \cite{DRSR}, \cite{HK} and \cite{FH}, and at titles with words of the subject in the arXiv lists of December 2026 (gr-qc, hep-th, math-ph), and opened the papers named above as far as they are used. We found no bound of the kind of Theorem \ref{main} for the Kerr metric. The search was small, and we make no statement about priority. Of \cite{AZCO,Hae,MP} we read the abstracts, of \cite{GMS} parts of the introduction and of the last section, of \cite{HK} the abstract and the main theorem, of \cite{Fu} the parts on the initial state; \cite{Al,Ba,DMP,Dr,Ge,GHW,HK2,KPV,KW,Pa,St,Un,Wi,Ze} are cited for their well-known content or from their abstracts.
+
+\emph{Status.} This preprint is not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+\emph{Open questions.} (1) Bounds for the angular momentum and for the heat of all modes together. One needs upper bounds for the occupation of modes with negative weight, and quanta that are stored near unstable light orbits must be shown to leave. (2) An upper bound for the energy. (3) The same for light, for metrics close to that of Kerr that depend on time, and then with back-reaction. (4) Constants that are uniform for $|a|\to M$.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{AZCO} M.~Alberti, N.~Zilberman, M.~Casals, A.~C.~Ottewill, Quantum fluxes and $\langle\hat\Phi^2\rangle$ for a nonminimally coupled scalar field: ringdown and tail on approaching the polar Kerr inner horizon, Phys.\ Rev.\ D 114 (2026) 064039, arXiv:2606.27859.
+\bibitem{Al} F.~D.~Alves, A generalization of the Fredenhagen--Haag derivation of Hawking radiation for a class of Vaidya space-times, arXiv:2608.03066.
+\bibitem{Ba} A.~Bachelot, The Hawking effect, Ann.\ Inst.\ H.\ Poincar\'e Phys.\ Th\'eor.\ 70 (1999) 41.
+\bibitem{S} A.~Canli, Almost static black holes in semiclassical gravity lose mass at least at Hawking's rate if little falls in, preprint, version 1.1.1, December 2026, \url{https://github.com/arhancanli/quantavane-black-holes-lose-mass}.
+\bibitem{OwnL} A.~Canli, Almost static black holes in semiclassical gravity lose mass by light at least at Hawking's rate if little falls in, preprint, version 1.0, December 2026, \url{https://github.com/arhancanli/quantavane-black-holes-lose-mass-by-light}.
+\bibitem{DMP} C.~Dappiaggi, V.~Moretti, N.~Pinamonti, Rigorous construction and Hadamard property of the Unruh state in Schwarzschild spacetime, Adv.\ Theor.\ Math.\ Phys.\ 15 (2011) 355, arXiv:0907.1034.
+\bibitem{DRSR} M.~Dafermos, I.~Rodnianski, Y.~Shlapentokh-Rothman, A scattering theory for the wave equation on Kerr black hole exteriors, arXiv:1412.8379.
+\bibitem{Dr} A.~Drouot, A quantitative version of Hawking radiation, Ann.\ Henri Poincar\'e 18 (2017) 757, arXiv:1510.02398.
+\bibitem{FS} C.~J.~Fewster, C.~J.~Smith, Absolute quantum energy inequalities in curved spacetime, Ann.\ Henri Poincar\'e 9 (2008) 425, arXiv:gr-qc/0702056.
+\bibitem{FH} K.~Fredenhagen, R.~Haag, On the derivation of Hawking radiation associated with the formation of a black hole, Commun.\ Math.\ Phys.\ 127 (1990) 273.
+\bibitem{Fu} L.~Fu, H.~Omiya, T.~Tanaka, X.~Tong, Y.~Wang, H.-Y.~Zhu, Quantum treatment of black hole superradiance, Phys.\ Rev.\ D 114 (2026) 024026, arXiv:2512.06790.
+\bibitem{Ge} C.~G\'erard, The Hartle--Hawking--Israel state on stationary black hole spacetimes, arXiv:1806.07645.
+\bibitem{GHW} C.~G\'erard, D.~H\"afner, M.~Wrochna, The Unruh state for massless fermions on Kerr spacetime and its Hadamard property, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ 56 (2023) 127, arXiv:2008.10995.
+\bibitem{GMS} S.~E.~Gralla, M.~Mizuno, S.~Salamat, Universality of the Unruh state, arXiv:2612.17146.
+\bibitem{Hae} D.~H\"afner, Creation of fermions by rotating charged black holes, arXiv:math/0612501.
+\bibitem{HK2} D.~H\"afner, C.~Klein, Hadamard property of the Unruh state for massless fermions on Kerr spacetime: the large $a$ case, Lett.\ Math.\ Phys.\ 114 (2024) 119, arXiv:2403.09261.
+\bibitem{HK} D.~H\"afner, C.~Klein, The Unruh state for bosonic Teukolsky fields on subextreme Kerr spacetimes, arXiv:2602.09796.
+\bibitem{Ha} S.~W.~Hawking, Particle creation by black holes, Commun.\ Math.\ Phys.\ 43 (1975) 199.
+\bibitem{HW} S.~Hollands, R.~M.~Wald, Local Wick polynomials and time ordered products of quantum fields in curved spacetime, Commun.\ Math.\ Phys.\ 223 (2001) 289, arXiv:gr-qc/0103074.
+\bibitem{KPV} F.~Kurpicz, N.~Pinamonti, R.~Verch, Temperature and entropy--area relation of quantum matter near spherically symmetric outer trapping horizons, Lett.\ Math.\ Phys.\ 111 (2021) 110, arXiv:2102.11547.
+\bibitem{KW} B.~S.~Kay, R.~M.~Wald, Theorems on the uniqueness and thermal properties of stationary, nonsingular, quasifree states on spacetimes with a bifurcate Killing horizon, Phys.\ Rep.\ 207 (1991) 49.
+\bibitem{MP} V.~Moretti, N.~Pinamonti, State independence for tunneling processes through black hole horizons and Hawking radiation, Commun.\ Math.\ Phys.\ 309 (2012) 295, arXiv:1011.2994.
+\bibitem{Pa} D.~N.~Page, Particle emission rates from a black hole. II. Massless particles from a rotating hole, Phys.\ Rev.\ D 14 (1976) 3260.
+\bibitem{SR} Y.~Shlapentokh-Rothman, Quantitative mode stability for the wave equation on the Kerr spacetime, Ann.\ Henri Poincar\'e 16 (2015) 289, arXiv:1302.6902.
+\bibitem{St} A.~A.~Starobinskii, Amplification of waves reflected from a rotating black hole, Sov.\ Phys.\ JETP 37 (1973) 28.
+\bibitem{TCH} B.~E.~Taylor, C.~M.~Chambers, W.~A.~Hiscock, Evaporation of a Kerr black hole by emission of scalar and higher spin particles, Phys.\ Rev.\ D 58 (1998) 044012, arXiv:gr-qc/9801044.
+\bibitem{Un} W.~G.~Unruh, Notes on black-hole evaporation, Phys.\ Rev.\ D 14 (1976) 870.
+\bibitem{Wa} R.~M.~Wald, The back reaction effect in particle creation in curved spacetime, Commun.\ Math.\ Phys.\ 54 (1977) 1.
+\bibitem{Wi} M.~Wilson, Power-law approach of the stress-energy tensor to the Unruh state after gravitational collapse, arXiv:2604.26840.
+\bibitem{Ze} Ya.~B.~Zel'dovich, Generation of waves by a rotating body, JETP Lett.\ 14 (1971) 180.
+\end{thebibliography}
+\end{document}
